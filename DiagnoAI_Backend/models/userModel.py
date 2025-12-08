@@ -1,4 +1,5 @@
 from config.database import getDB
+import datetime
 
 class UserModel:
     collection_name = 'users'
@@ -12,3 +13,8 @@ class UserModel:
     @staticmethod
     def create_user(data):
         return UserModel.User.insert_one(data)
+    
+    @staticmethod
+    def delete_user(email):
+        return UserModel.User.delete_one({"email" : email})
+    
